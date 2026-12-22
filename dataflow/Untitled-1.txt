@@ -1,0 +1,24 @@
+python pubsub_to_pubsub.py \
+    --input_topic "projects/project-b12512a6-75da-4094-be5/topics/new-topic-0001" \
+    --output_topic "projects/project-b12512a6-75da-4094-be5/topics/demo-topic"
+
+
+
+    python pubsub_to_pubsub.py \
+    --runner DataflowRunner \
+    --project project-b12512a6-75da-4094-be5 \
+    --region us-central1 \
+    --temp_location gs://your-gcs-bucket-name/temp/ \
+    --job_name pubsub-to-pubsub-stream \
+    --input_topic"projects/project-b12512a6-75da-4094-be5/subscriptions/new-topic-0001" \
+    --output_topic "projects/project-b12512a6-75da-4094-be5/topics/demo-topic"
+
+
+    python pubsub_json_pipeline.py \
+    --runner DataflowRunner \
+    --project project-b12512a6-75da-4094-be5 \
+    --region us-central1 \
+    --temp_location gs://your-gcs-bucket-name/temp/ \
+    --job_name pubsub-to-pubsub-stream \
+    --input_subscription "projects/project-b12512a6-75da-4094-be5/subscriptions/new-topic-0001" \
+    --output_topic "projects/project-b12512a6-75da-4094-be5/topics/demo-topic"

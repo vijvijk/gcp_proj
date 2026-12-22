@@ -5,19 +5,26 @@ Storage, BigQuery, Pub/Sub, and Dataflow.
 
 ## Prerequisites
 
-- Python 3.10 or newer
+- Conda installed (for example, Miniconda or Anaconda)
 - A Google Cloud project
 - A service account with the required permissions
 - The Google Cloud APIs enabled for the services you use
 
-Install the Python dependencies:
+Create and activate a Conda environment from the repository root:
 
 ```powershell
-python -m venv .venv
-.\.venv\Scripts\Activate.ps1
+conda create --name gcp-proj python=3.10 -y
+conda activate gcp-proj
 python -m pip install --upgrade pip
 python -m pip install google-cloud-storage google-cloud-bigquery google-cloud-pubsub "apache-beam[gcp]" python-dotenv
 ```
+
+If `conda activate` is not available in PowerShell, run `conda init powershell`,
+restart the terminal, and activate the environment again. To leave the
+environment when you are done, run `conda deactivate`.
+
+The Conda environment provides Python; install the Google Cloud and Beam
+packages into it with pip as shown above.
 
 Create a service account key and store it outside the repository. Then copy
 `.env.template` to `.env`, replace its example values, and add the remaining
